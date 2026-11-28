@@ -4419,6 +4419,10 @@ class ContractTable extends DefaultTable {
                 if(!empty($ssFilter['filter_customer_type'])) {
                     $select -> where -> in(TABLE_CONTACT .'.customer_type_id', $ssFilter['filter_customer_type']);
                 }
+
+                if(!empty($ssFilter['filter_customer_id'])) {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_customer_id']);
+                }
 	        })->toArray();
 	    }
 
@@ -4461,6 +4465,10 @@ class ContractTable extends DefaultTable {
 
                 if(!empty($ssFilter['filter_sale_id'])) {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.user_id', $ssFilter['filter_sale_id']);
+                }
+
+                if(!empty($ssFilter['filter_customer_id'])) {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_customer_id']);
                 }
 
 

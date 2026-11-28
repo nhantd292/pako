@@ -288,6 +288,10 @@ class UserController extends ActionController {
                 );
                 if($authService->login($paramLogin) == true) {
                     $user_id = $this->identity()->id;
+                    # nếu là tài của nhân viên thuế thì không cho đăng nhập
+                    if ($user_id == "4444444444444444444444") {
+                        $this->logoutAction();
+                    }
                     $permission_ids = $this->identity()->permission_ids;
     
                     $userTable = $this->getServiceLocator()->get('Admin\Model\UserTable');

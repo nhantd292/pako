@@ -1891,6 +1891,7 @@ class SaleController extends ActionController {
             $ssFilter->report['sale_id']            = $this->_params['data']['sale_id'];
             $ssFilter->report['product_group_id']   = $this->_params['data']['product_group_id'];
             $ssFilter->report['customer_type']      = $this->_params['data']['customer_type'];
+            $ssFilter->report['customer_id']        = $this->_params['data']['customer_id'];
 
             $sales = $this->getServiceLocator()->get('Admin\Model\UserTable')->report($this->_params, array('task' => 'list-sale'));
 
@@ -1932,6 +1933,7 @@ class SaleController extends ActionController {
                 'filter_product_group_id'   => $ssFilter->report['product_group_id'],
                 'filter_customer_type'      => $ssFilter->report['customer_type'],
                 'sale_id'                   => $ssFilter->report['sale_id'],
+                'filter_customer_id'        => $ssFilter->report['customer_id'],
                 'date_type'                 => "shipped_date",
             );
             $contracts = $this->getServiceLocator()->get('Admin\Model\ContractTable')->report(array('ssFilter' => $where_contract), array('task' => 'join-contact'));
@@ -1988,6 +1990,7 @@ class SaleController extends ActionController {
                 'filter_date_begin'         => $ssFilter->report['date_begin'],
                 'filter_date_end'           => $ssFilter->report['date_end'],
                 'filter_sale_id'            => $ssFilter->report['sale_id'],
+                'filter_customer_id'        => $ssFilter->report['customer_id'],
             );
             $contracts_return = $this->getServiceLocator()->get('Admin\Model\ContractTable')->report(array('ssFilter' => $where_contract_return), array('task' => 'list-user-total-return'));
             foreach ($contracts_return as $value) {
@@ -2122,6 +2125,7 @@ class SaleController extends ActionController {
             $ssFilter->report['sale_id']            = $ssFilter->report['sale_id'] ? $ssFilter->report['sale_id'] : '';
             $ssFilter->report['customer_type']      = $ssFilter->report['customer_type'] ? $ssFilter->report['customer_type'] : '';
             $ssFilter->report['product_group_id']   = $ssFilter->report['product_group_id'] ? $ssFilter->report['product_group_id'] : '';
+            $ssFilter->report['customer_id'] = $ssFilter->report['customer_id'] ? $ssFilter->report['customer_id'] : '';
 
             // Set giá trị cho form
             $myForm	= new \Report\Form\Sales\Sales($this->getServiceLocator(), $ssFilter->report);
