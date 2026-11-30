@@ -576,6 +576,162 @@ class ContractController extends ActionController
         $objWriter->save('php://output');
         exit;
     }
+
+    // Xác nhận đã xuất hóa đơn
+    public function invoicedAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            if (!empty($this->_params['data']['cid'])) {
+                $cid = $this->_params['data']['cid'];
+                $count_update = 0;
+                $connection = $this->getConnection();
+                foreach ($cid as $id) {
+                    $contract = $this->getTable()->getItem(array('id' => $id));
+                    // Chỉ lấy ra những đơn hàng hoàn thành
+                    if ($contract['state'] == COMPLETE_STATUS && $contract['invoiced'] == 0) {
+                        $params['data']['id'] = $id;
+                        $params['data']['invoiced'] = 1;
+                        $count_update += 1;
+
+                        ##### begin #####
+                        $connection->beginTransaction();
+                        # cập nhật trạng thái xuất hóa đơn cho đơn hàng
+                        $this->getTable()->saveItem($params, array('task' => 'update-invoiced'));
+                        $contract = $this->getTable()->getItem(array('id' => $id));
+                        # thêm phiếu xuất vat cho xuất nhập vat
+                        $contract_detail = $this->getServiceLocator()->get('Admin\Model\ContractDetailTable')->listItem(array('contract_id' => $id), array('task' => 'list-ajax'));
+
+                        $_SAN5CHO = $_SAN7CHO = 0;
+
+                        foreach ($contract_detail as $key => $item) {
+                            $number = $item['numbers'] - $item['numbers_return'];
+
+                            # tính tổng số lượng xe 5 cho xe 7 chỗ.
+                            $first_code = explode("-", $item['products_code'])[0];
+                            if ($first_code == 'SAN5CHO') {
+                                $_SAN5CHO += $number;
+                            }
+                            if ($first_code == 'SAN7CHO') {
+                                $_SAN7CHO += $number;
+                            }
+
+                            if ($number > 0) {
+                                # Tạo phiếu xuất theo id sản phẩm
+                                $ssFilter = array(
+                                    'filter_sale_branch_id' => $item['sale_branch_id'],
+                                    'filter_products_id' => $item['product_id']
+                                );
+                                $count_products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->countItem(array('ssFilter' => $ssFilter), array('task' => 'list-item'));
+                                $quantity_begin = 0;
+                                if ($count_products_vat > 0) {
+                                    $products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->listItem(array('ssFilter' => $ssFilter), array('task' => 'list-item', 'paginator' => false))->toArray();
+                                    $pr_item = $products_vat[0];
+                                    $quantity_begin = $pr_item['quantity_end'];
+                                }
+
+                                $data_vat = array(
+                                    'quantity' => $number,
+                                    'quantity_begin' => $quantity_begin,
+                                    'quantity_end' => $quantity_begin - $number,
+                                    'products_id' => $item['product_id'],
+                                    'contract_detail_id' => $item['id'],
+                                    'type' => 'out',
+                                    'note' => '',
+
+                                    'contract_code' => $contract['code'],
+                                    'contract_id' => $contract['id'],
+                                    'sale_branch_id' => $contract['sale_branch_id'],
+                                    'user_id' => $contract['created_by'],
+                                    'created' => $contract['date_invoice'],
+                                    'created_by' => $contract['created_by'],
+                                );
+                                $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->saveItem(array('data' => $data_vat), array('task' => 'add-item'));
+                            }
+                        }
+
+                        # thêm bản ghi vat tổng hợp cho xe 5 chỗ
+                        if ($_SAN5CHO > 0) {
+                            $pro5 = $this->getServiceLocator()->get('Admin\Model\ProductsTable')->getItem(array('code' => 'SAN5CHO'), array('task' => 'code'));
+                            $ssFilter = array(
+                                'filter_sale_branch_id' => $contract['sale_branch_id'],
+                                'filter_products_code' => 'SAN5CHO'
+                            );
+                            $paginator = array(
+                                'currentPageNumber' => 1,
+                                'itemCountPerPage' => 1
+                            );
+                            $quantity_begin = 0;
+                            $count_products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->countItem(array('ssFilter' => $ssFilter), array('task' => 'list-item'));
+                            if ($count_products_vat > 0) {
+                                $products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->listItem(array('ssFilter' => $ssFilter, 'paginator' => $paginator), array('task' => 'list-item'))->toArray();
+                                $pr_item = $products_vat[0];
+                                $quantity_begin = $pr_item['quantity_end'];
+                            }
+
+                            $data_vat_5 = array(
+                                'quantity' => $_SAN5CHO,
+                                'quantity_begin' => $quantity_begin,
+                                'quantity_end' => $quantity_begin - $_SAN5CHO,
+                                'products_id' => $pro5['id'],
+                                'type' => 'out',
+                                'note' => '',
+
+                                'contract_code' => $contract['code'],
+                                'contract_id' => $contract['id'],
+                                'sale_branch_id' => $contract['sale_branch_id'],
+                                'user_id' => $contract['created_by'],
+                                'created' => $contract['date_invoice'],
+                                'created_by' => $contract['created_by'],
+                            );
+                            $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->saveItem(array('data' => $data_vat_5), array('task' => 'add-item'));
+                        }
+
+                        # thêm bản ghi vat tổng hợp cho xe 7 chỗ
+                        if ($_SAN7CHO > 0) {
+                            $pro5 = $this->getServiceLocator()->get('Admin\Model\ProductsTable')->getItem(array('code' => 'SAN7CHO'), array('task' => 'code'));
+                            $ssFilter = array(
+                                'filter_sale_branch_id' => $contract['sale_branch_id'],
+                                'filter_products_code' => 'SAN7CHO'
+                            );
+                            $paginator = array(
+                                'currentPageNumber' => 1,
+                                'itemCountPerPage' => 1
+                            );
+                            $quantity_begin = 0;
+                            $count_products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->countItem(array('ssFilter' => $ssFilter), array('task' => 'list-item'));
+                            if ($count_products_vat > 0) {
+                                $products_vat = $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->listItem(array('ssFilter' => $ssFilter, 'paginator' => $paginator), array('task' => 'list-item'))->toArray();
+                                $pr_item = $products_vat[0];
+                                $quantity_begin = $pr_item['quantity_end'];
+                            }
+
+                            $data_vat_7 = array(
+                                'quantity' => $_SAN7CHO,
+                                'quantity_begin' => $quantity_begin,
+                                'quantity_end' => $quantity_begin - $_SAN7CHO,
+                                'products_id' => $pro5['id'],
+                                'type' => 'out',
+                                'note' => '',
+
+                                'contract_code' => $contract['code'],
+                                'contract_id' => $contract['id'],
+                                'sale_branch_id' => $contract['sale_branch_id'],
+                                'user_id' => $contract['created_by'],
+                                'created' => $contract['date_invoice'],
+                                'created_by' => $contract['created_by'],
+                            );
+                            $this->getServiceLocator()->get('Admin\Model\WarehouseVatDetailTable')->saveItem(array('data' => $data_vat_7), array('task' => 'add-item'));
+                        }
+                        $connection->commit();
+                        ##### end #####
+                    }
+                }
+                $message = ' Đã xác nhận ' . $count_update . ' đơn hàng được xuất hóa đơn';
+                $this->flashMessenger()->addSuccessMessage($message);
+            }
+        }
+        $this->goRoute(array('action' => 'index'));
+    }
 }
 
 
