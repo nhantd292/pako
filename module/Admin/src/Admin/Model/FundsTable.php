@@ -31,6 +31,11 @@ class FundsTable extends DefaultTable
                 if (!empty($arrParam['company_branch_id'])) {
                     $select->where->equalTo('company_branch_id', $arrParam['company_branch_id']);
                 }
+
+                if(isset($arrParam['filter_status']) && $arrParam['filter_status'] !== '') {
+                    $select -> where -> equalTo('status', $arrParam['filter_status']);
+
+                }
             });
             $result = \ZendX\Functions\CreateArray::create($items, array('key' => 'id', 'value' => 'object'));
         }

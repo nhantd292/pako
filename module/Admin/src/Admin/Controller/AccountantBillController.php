@@ -86,7 +86,7 @@ class AccountantBillController extends ActionController {
         $this->_viewModel['item_all']             = $item_all;
         $this->_viewModel['count']                = $this->getTable()->countItem($this->_params, array('task' => 'list-item'));
         $this->_viewModel['user']                 = $this->getServiceLocator()->get('Admin\Model\UserTable')->listItem(null, array('task' => 'cache'));
-        $this->_viewModel['funds']                = $this->getServiceLocator()->get('Admin\Model\FundsTable')->listItem(null, array('task' => 'list-all'));
+        $this->_viewModel['funds']                = $this->getServiceLocator()->get('Admin\Model\FundsTable')->listItem(array('filter_status' => 1), array('task' => 'list-all'));
         $this->_viewModel['sale_branch']          = \ZendX\Functions\CreateArray::create($this->getServiceLocator()->get('Admin\Model\DocumentTable')->listItem(array("where" => array("code" => "sale-branch")), array('task' => 'cache')), array('key' => 'id', 'value' => 'name'));
         $this->_viewModel['transaction_category'] = \ZendX\Functions\CreateArray::create($this->getServiceLocator()->get('Admin\Model\DocumentTable')->listItem(array("where" => array("code" => "accountant-transaction-category")), array('task' => 'cache')), array('key' => 'alias', 'value' => 'object'));
         $this->_viewModel['transaction_type']     = \ZendX\Functions\CreateArray::create($this->getServiceLocator()->get('Admin\Model\DocumentTable')->listItem(array("where" => array("code" => "accountant-transaction-type")), array('task' => 'cache')), array('key' => 'alias', 'value' => 'object'));
