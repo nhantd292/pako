@@ -32,8 +32,8 @@
             array('element' => $myForm->get('filter_warning_price'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_marketer_id'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_customer_id'), 'boxClass' => 'col-md-2 col-sm-4 col-xs-6'),
-            array('element' => $myForm->get('filter_invoice_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
-            array('element' => $myForm->get('filter_option_vat'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
+//            array('element' => $myForm->get('filter_invoice_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
+//            array('element' => $myForm->get('filter_option_vat'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_status_shipped'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_invoiced'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_submit'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
@@ -60,8 +60,8 @@
             array('element' => $myForm->get('filter_product'), 'boxClass' => 'col-md-3 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_marketer_id'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_customer_id'), 'boxClass' => 'col-md-2 col-sm-4 col-xs-6'),
-            array('element' => $myForm->get('filter_invoice_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
-            array('element' => $myForm->get('filter_fee_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
+//            array('element' => $myForm->get('filter_invoice_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
+//            array('element' => $myForm->get('filter_fee_type'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_status_shipped'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_invoiced'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
             array('element' => $myForm->get('filter_submit'), 'boxClass' => 'col-md-1 col-sm-4 col-xs-6'),
@@ -285,6 +285,7 @@
 
             $xhtmlItems .= '<tr id="tr_'. $id .'" data-id="'. $id .'"'.$color_text_row.'>
     							<th class="text-center" '.$rowSpan.'>'. $stt .'</th>
+    							<th '.$rowSpan.'>'. $cid .'</th>
     							<td '.$rowSpan.' class="controls" style="left:83px;">'. $order_status .' '.$invoiced.'<br>'.$date_return.$return_status.'</td>
     							<td '.$rowSpan.' class="controls" style="left:193px;"><a href="'.$linkDetail.'" class="text-bold '.$warning_price_text.'">'. $code .'</a><br>'.$status.'</td>
     							<td '.$rowSpan.'>'. $ghtk_code .'</td>
@@ -357,6 +358,7 @@
     // Head
     $xhtmlHead  = '<tr>';
     $xhtmlHead .= '<th width="30" class="table-checkbox fix-head">STT</th>';
+    $xhtmlHead .= '<th width="30" class="table-checkbox fix-head"><input type="checkbox" class="group-checkable" data-set="#table-manager .checkboxes"/></th>';
     $xhtmlHead .= '<th width="180">Trạng thái</th>';
     $xhtmlHead .= '<th width="200">Mã số đơn</th>';
     $xhtmlHead .= '<th width="200">Mã đơn giao vận</th>';
@@ -406,15 +408,15 @@
 //            'children' => $sendViettelAccount,
 //            'children-class' => 'dropdown-menu pull-right'
 //        ),
-//        array(
-//            'name' => 'tool', 'caption' => 'Công cụ', 'link' => 'javascript:;', 'icon' => 'fa-link', 'attributes' => array( 'class' => 'btn dropdown-toggle', 'data-toggle' => 'dropdown', 'data-hover' => 'dropdown' ),
-//            'children' => array(
+        array(
+            'name' => 'tool', 'caption' => 'Công cụ', 'link' => 'javascript:;', 'icon' => 'fa-link', 'attributes' => array( 'class' => 'btn dropdown-toggle', 'data-toggle' => 'dropdown', 'data-hover' => 'dropdown' ),
+            'children' => array(
 //                array( 'name' => 'print', 'caption' => 'In đóng hàng', 'link' => 'javascript:;',  'icon' => 'fa-print', 'attributes' => array( 'onclick' => 'javascript:contractPrint(\'_blank\');') ),
 //                array( 'name' => 'print', 'caption' => 'In giao hàng', 'link' => 'javascript:;',  'icon' => 'fa-print', 'attributes' => array( 'onclick' => 'javascript:contractPrint(\'_blank\', \'print\');') ),
 //                array( 'name' => 'import', 'caption' => 'Đối soát COD', 'link' => $this->url('routeAdmin/default', array('controller' => $this->params['controller'], 'action' => 'import')), 'icon' => 'fa fa-check-square-o' ),
 //                array( 'name' => 'import-fee', 'caption' => 'Đối soát cước phí Viettel Post', 'link' => $this->url('routeAdmin/default', array('controller' => $this->params['controller'], 'action' => 'import-fee')), 'icon' => 'fa fa-upload' ),
 //                array( 'name' => 'exportVAT', 'caption' => 'Xuất mẫu hóa đơn VAT', 'link' => 'javascript:;', 'icon' => 'fa-file-excel-o', 'attributes' => array('onclick'=>'javascript:contractExport(\'exportVAT\');')) ,
-//                array( 'name' => 'exportVAT', 'caption' => 'Xuất mẫu hóa đơn máy tính tiền', 'link' => 'javascript:;', 'icon' => 'fa-file-excel-o', 'attributes' => array('onclick'=>'javascript:contractExport(\'exportPOS\');')) ,
+                array( 'name' => 'exportVAT', 'caption' => 'Xuất mẫu hóa đơn máy tính tiền', 'link' => 'javascript:;', 'icon' => 'fa-file-excel-o', 'attributes' => array('onclick'=>'javascript:contractExport(\'exportPOS\');')) ,
 //                array( 'name' => 'exportToVTP', 'caption' => 'Xuất dữ liệu đẩy sang Viettel port', 'link' => 'javascript:;', 'icon' => 'fa-file-excel-o', 'attributes' => array('onclick'=>'javascript:contractExport(\'exportToVTP\');')) ,
 //
 //                array(
@@ -457,9 +459,9 @@
 //                        'title' => 'Xác nhận đã xuất hóa đơn cho đơn hàng',
 //                    ),
 //                ),
-//
-//            ), 'children-class' => 'dropdown-menu pull-right'
-//        ),
+
+            ), 'children-class' => 'dropdown-menu pull-right'
+        ),
     );
 ?>
 <form action="<?php echo $this->url('routeAdmin/default', array('controller' => $this->params['controller'], 'action' => 'filter')); ?>" name="adminFormFilter" id="adminFormFilter" method="post">
