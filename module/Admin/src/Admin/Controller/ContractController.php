@@ -59,6 +59,7 @@ class ContractController extends ActionController
         $this->_params['ssFilter']['filter_invoice_type'] = $ssFilter->filter_invoice_type;
         $this->_params['ssFilter']['filter_option_vat'] = $ssFilter->filter_option_vat;
         $this->_params['ssFilter']['filter_invoiced'] = $ssFilter->filter_invoiced;
+        $this->_params['ssFilter']['filter_no_charge'] = $ssFilter->filter_no_charge;
         $this->_params['ssFilter']['filter_status_shipped'] = $ssFilter->filter_status_shipped;
         $this->_params['ssFilter']['filter_fee_type'] = $ssFilter->filter_fee_type;
         $this->_params['ssFilter']['filter_warning_price'] = $ssFilter->filter_warning_price;
@@ -118,6 +119,7 @@ class ContractController extends ActionController
             $ssFilter->filter_invoice_type = $data['filter_invoice_type'];
             $ssFilter->filter_option_vat = $data['filter_option_vat'];
             $ssFilter->filter_invoiced = $data['filter_invoiced'];
+            $ssFilter->filter_no_charge = $data['filter_no_charge'];
             $ssFilter->filter_status_shipped = $data['filter_status_shipped'];
             $ssFilter->filter_fee_type = $data['filter_fee_type'];
             $ssFilter->filter_warning_price = $data['filter_warning_price'];

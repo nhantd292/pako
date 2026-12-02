@@ -243,6 +243,9 @@ class ContractTable extends DefaultTable {
                 if(isset($ssFilter['filter_invoiced']) && $ssFilter['filter_invoiced'] != '') {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.invoiced', $ssFilter['filter_invoiced']);
                 }
+                if(isset($ssFilter['filter_no_charge']) && $ssFilter['filter_no_charge'] != '') {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.no_charge', $ssFilter['filter_no_charge']);
+                }
                 if(isset($ssFilter['filter_return_status']) && $ssFilter['filter_return_status'] != '') {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.return_status', $ssFilter['filter_return_status']);
                 }
@@ -935,6 +938,9 @@ class ContractTable extends DefaultTable {
                 }
                 if(isset($ssFilter['filter_invoiced']) && $ssFilter['filter_invoiced'] != '') {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.invoiced', $ssFilter['filter_invoiced']);
+                }
+                if(isset($ssFilter['filter_no_charge']) && $ssFilter['filter_no_charge'] != '') {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.no_charge', $ssFilter['filter_no_charge']);
                 }
                 if(isset($ssFilter['filter_return_status']) && $ssFilter['filter_return_status'] != '') {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.return_status', $ssFilter['filter_return_status']);

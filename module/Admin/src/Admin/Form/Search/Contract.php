@@ -182,6 +182,19 @@ class Contract extends Form{
             )
         ));
 
+        // phân bổ -  không phân bổ thu chi
+        $this->add(array(
+            'name' => 'filter_no_charge',
+            'type' => 'Select',
+            'attributes' => array(
+                'class' => 'form-control select2 select2_basic',
+            ),
+            'options' => array(
+                'empty_option'	=> '- Phân bổ -',
+                'value_options' => array('0' => 'Có', '1' => 'không'),
+            )
+        ));
+
         // Loại hóa đơn
         $this->add(array(
             'name' => 'filter_return_status',
