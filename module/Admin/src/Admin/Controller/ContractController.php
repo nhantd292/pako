@@ -1640,6 +1640,29 @@ class ContractController extends ActionController
         $this->goRoute(array('action' => 'index'));
     }
 
+    // Xác nhận không phẩn bổ khi tạo phiếu thu
+    public function noChargeAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            if (!empty($this->_params['data']['cid'])) {
+                $cid = $this->_params['data']['cid'];
+                $count_update = 0;
+                foreach ($cid as $id) {
+                    $contract = $this->getTable()->getItem(array('id' => $id));
+                    if ($contract['no_charge'] == 0) {
+                        $params['data']['id'] = $id;
+                        $params['data']['no_charge'] = 1;
+                        $count_update += 1;
+                        $this->getTable()->saveItem($params, array('task' => 'update-no-charge'));
+                    }
+                }
+                $message = ' Đã xác nhận ' . $count_update . ' đơn hàng được xuất kho';
+                $this->flashMessenger()->addSuccessMessage($message);
+            }
+        }
+        $this->goRoute(array('action' => 'index'));
+    }
+
     // Nhập cước phí vận chuyển
     public function importFeeAction()
     {

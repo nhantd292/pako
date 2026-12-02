@@ -493,6 +493,16 @@
                         'title' => 'Xác nhận đã xuất hóa đơn cho đơn hàng',
                     ),
                 ),
+                array(
+                    'name' => 'shipped',
+                    'caption' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
+                    'link' => 'javascript:;',
+                    'icon' => 'fa fa-check',
+                    'attributes' => array(
+                        'onclick' => 'javascript:updateItem(\'noCharge\', \'Các đơn hàng chỉ được xác nhận không phân bổ khi tạo phiếu thu một lần! <br> Bạn có chắc chắn muốn xác nhận không phân bổ với các đơn hàng này ?\');',
+                        'title' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
+                    ),
+                ),
 //                array(
 //                    'name' => 'updateOrderKiotviet',
 //                    'caption' => 'Cập nhật số lượng sang Kiotviet',

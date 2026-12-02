@@ -821,6 +821,7 @@ class ContractTable extends DefaultTable {
                 if(!empty($ssFilter['filter_add_revenue'])) {
                     $select -> where -> notIn(TABLE_CONTRACT .'.state', [RETURN_STATUS, CANCEL_STATUS]);
                     $select -> where -> notEqualTo(TABLE_CONTRACT .'.return_status', 2);
+//                    $select -> where -> EqualTo(TABLE_CONTRACT .'.no_charge', 0);
                     $select -> where->NEST
                         ->notEqualTo(
                             new Expression(
@@ -3563,6 +3564,14 @@ class ContractTable extends DefaultTable {
             $data = array(
                 'shipped' => 1,
                 'shipped_date' => date('Y-m-d H:i:s'),
+            );
+            $this->tableGateway->update($data, array('id' => $arrData['id']));
+            return $arrData['id'];
+        }
+
+        if($options['task'] == 'update-no-charge') {
+            $data = array(
+                'no_charge' => 1,
             );
             $this->tableGateway->update($data, array('id' => $arrData['id']));
             return $arrData['id'];
