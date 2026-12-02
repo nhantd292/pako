@@ -416,6 +416,20 @@
     foreach($this->ghnKeyList as $key => $value){
         $sendGhnAccount[] = array( 'name' => 'share','link' => 'javascript:popupActionNew(\''. $this->url('routeAdmin/default', array('controller' => $this->params['controller'], 'action' => 'sendGhn', 'id' => "{$value->id}")) .'\');', 'caption' => "Với tài khoản: {$value->name}", 'icon' => 'fa fa fa-paper-plane-o', 'attributes' => array( 'onclick' => '', 'class' => 'btn text-left',));
     }
+
+    $arr_no_charge = array();
+    if(in_array(SYSTEM, $permission_ids)){
+        $arr_no_charge = array(
+            'name' => 'shipped',
+            'caption' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
+            'link' => 'javascript:;',
+            'icon' => 'fa fa-check',
+            'attributes' => array(
+                'onclick' => 'javascript:updateItem(\'noCharge\', \'Các đơn hàng chỉ được xác nhận không phân bổ khi tạo phiếu thu một lần! <br> Bạn có chắc chắn muốn xác nhận không phân bổ với các đơn hàng này ?\');',
+                'title' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
+            ),
+        );
+    }
     
     // Control
     $arrControl = array(
@@ -493,16 +507,7 @@
                         'title' => 'Xác nhận đã xuất hóa đơn cho đơn hàng',
                     ),
                 ),
-                array(
-                    'name' => 'shipped',
-                    'caption' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
-                    'link' => 'javascript:;',
-                    'icon' => 'fa fa-check',
-                    'attributes' => array(
-                        'onclick' => 'javascript:updateItem(\'noCharge\', \'Các đơn hàng chỉ được xác nhận không phân bổ khi tạo phiếu thu một lần! <br> Bạn có chắc chắn muốn xác nhận không phân bổ với các đơn hàng này ?\');',
-                        'title' => 'Xác nhận - Không phân bổ khi tạo phiếu thu',
-                    ),
-                ),
+                $arr_no_charge,
 //                array(
 //                    'name' => 'updateOrderKiotviet',
 //                    'caption' => 'Cập nhật số lượng sang Kiotviet',
