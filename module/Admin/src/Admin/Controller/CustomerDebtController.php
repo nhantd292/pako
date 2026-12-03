@@ -134,7 +134,8 @@ class CustomerDebtController extends ActionController
                 $number_contract = count($this->_params['data']['contracts']);
 
                 $this->_params['data']['contracts'] = array_filter($this->_params['data']['contracts']);
-
+                unset($this->_params['data']['filter_date_begin']);
+                unset($this->_params['data']['filter_date_end']);
 
                 $paid_cash = $number->formatToData($this->_params['data']['paid_cash']);
                 $paid_transfer = $number->formatToData($this->_params['data']['paid_transfer']);
