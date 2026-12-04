@@ -68,7 +68,7 @@ echo $xhtml;
     // Load sản phẩm khi chọn phân trang
     $('#loadProducts .pagination ul li').on('click', function () {
         var curentPage = parseInt($(this).text());
-        var data = {filter_products_type: $(`select[name="filter_products_type"]`).val(), filter_keyword: $(`input[name="filter_keyword"]`).val(), filter_warehouse: $(`select[name="inventory_output_id"]`).val(), curentPage : curentPage};
+        var data = {filter_products_type: $(`select[name="filter_products_type"]`).val(), filter_keyword: $(`input[name="filter_keyword"]`).val(), filter_warehouse: $(`select[name="inventory_input_id"]`).val(), curentPage : curentPage};
         load_action('#loadProducts', '<?php echo $this->url('routeAdmin/default',array('controller' => 'api', 'action' => 'loadProductsWarehouseRotation'));?>', data);
     });
 
