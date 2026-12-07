@@ -663,6 +663,7 @@ class ContractController extends ActionController
                     $total_number_product = 0;
                     $cost_price_total = 0;
                     $products_price_total = 0;
+                    $cost_bh_total = 0;
                     for ($i = 0; $i < count($contract_product['product_id']); $i++) {
                         if (!empty($contract_product['product_id'][$i])) {
                             $products_detail[$i]['full_name'] = $contract_product['full_name'][$i]; // Tên đầy đủ
@@ -672,6 +673,7 @@ class ContractController extends ActionController
                             $products_detail[$i]['price'] = $number->formatToData($contract_product['price'][$i]); // giá bán
                             $products_detail[$i]['total'] = $number->formatToData($contract_product['total'][$i]); // tổng tiền (chính là cột thành tiền)
                             $products_detail[$i]['cost'] = $number->formatToData($contract_product['cost'][$i]); // giá vốn kov
+                            $products_detail[$i]['cost_bh'] = $number->formatToData($contract_product['cost_bh'][$i]); // giá vốn bh
                             $products_detail[$i]['total_cost'] = $number->formatToData($contract_product['cost'][$i]) * $number->formatToData($contract_product['numbers'][$i]); // Tổng giá vốn
                             $products_detail[$i]['car_year'] = $contract_product['car_year'][$i]; // Tên xe năm sản xuất
                             $products_detail[$i]['weight'] = $contract_product['weight'][$i]; // Khối lượng 1 gói hàng (kg)
@@ -683,6 +685,7 @@ class ContractController extends ActionController
 
                             $total_number_product += $number->formatToData($contract_product['numbers'][$i]);
                             $cost_price_total += ($number->formatToData($contract_product['numbers'][$i]) * $number->formatToData($contract_product['cost'][$i]));
+                            $cost_bh_total += ($number->formatToData($contract_product['numbers'][$i]) * $number->formatToData($contract_product['cost_bh'][$i]));
                             $products_price_total += ($number->formatToData($contract_product['numbers'][$i]) * $number->formatToData($contract_product['price'][$i]));
 
                             $products_item = $this->getServiceLocator()->get('Admin\Model\ProductsPriceTable')->getItem(array('products_id' => $contract_product['product_id'][$i], 'customer_type_id' => $contact_item['customer_type_id']), array('task' => 'filter'));
@@ -693,6 +696,7 @@ class ContractController extends ActionController
                     }
 
                     $this->_params['data']['cost_price_total'] = $cost_price_total;
+                    $this->_params['data']['cost_bh_total'] = $cost_bh_total;
                     $this->_params['data']['total_number_product'] = $total_number_product;
                     $this->_params['data']['total_product'] = count($products_detail);
                     $this->_params['data']['contract_product'] = $products_detail;

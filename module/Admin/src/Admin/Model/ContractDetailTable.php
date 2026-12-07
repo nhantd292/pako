@@ -441,6 +441,7 @@ class ContractDetailTable extends DefaultTable {
                 'price'         => $arrData['price'],
                 'total'         => $arrData['total'],
                 'cost'          => $arrData['cost'],
+                'cost_bh'       => $arrData['cost_bh'],
                 'total_cost'    => $arrData['total_cost'],
                 'car_year'      => $arrData['car_year'],
                 'weight'        => $arrData['weight'],
