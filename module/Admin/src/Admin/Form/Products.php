@@ -108,6 +108,14 @@ class Products extends Form
         ));
 
         $this->add(array(
+            'name'			=> 'cost_bh',
+            'type'			=> 'Text',
+            'attributes'	=> array(
+                'class'		  => 'form-control mask_currency',
+            )
+        ));
+
+        $this->add(array(
             'name'			=> 'min',
             'type'			=> 'Text',
             'attributes'	=> array(

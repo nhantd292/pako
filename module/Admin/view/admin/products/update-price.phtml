@@ -68,7 +68,7 @@
             					    if(strlen(trim($val['A'])) > 0 and $key > 1) {
             							$index++;
 
-            							$begin_index_custom = 3;
+            							$begin_index_custom = 4;
                                         foreach ($this->customer_type as $key => $value) {
                                             $tbody_custom .= '<td><span class="'.$key.'_price">'.trim($val[$arrColumn[$begin_index_custom]]).'</span></td>';
                                             $begin_index_custom++;
@@ -81,6 +81,7 @@
                                     <td><span class="code"><?php echo trim($val['A']);?></span></td>
                                     <td><span class="name"><?php echo trim($val['B']);?></span></td>
         							<td><span class="cost_price"><?php echo trim($val['C']);?></span></td>
+        							<td><span class="cost_bh"><?php echo trim($val['D']);?></span></td>
                                     <?php echo $tbody_custom; ?>
         						</tr>
         						<?php

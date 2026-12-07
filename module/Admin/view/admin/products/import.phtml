@@ -63,6 +63,7 @@
             						<th>Thương hiệu <span class="text-red">*</span></th>
             						<th>Đơn vị <span class="text-red">*</span></th>
             						<th>Giá nhập <span class="text-red">*</span></th>
+            						<th>Giá vốn BH <span class="text-red">*</span></th>
             						<th>SL tồn tối thiểu</th>
             						<th>SL tồn tối đa</th>
             						<th>Dài(cm)</th>
@@ -81,7 +82,7 @@
             					    if(strlen(trim($val['B'])) > 0 and $key > 1) {
             							$index++;
 
-            							$begin_index_custom = 13;
+            							$begin_index_custom = 14;
                                         foreach ($this->customer_type as $key => $value) {
                                             $tbody_custom .= '<td><span class="'.$key.'_price">'.trim($val[$arrColumn[$begin_index_custom]]).'</span></td>';
                                             $begin_index_custom++;
@@ -102,12 +103,13 @@
         							<td><span class="trademark_id"><?php echo trim($val['E']);?></span></td>
         							<td><span class="unit_id"><?php echo trim($val['F']);?></span></td>
         							<td><span class="cost_price"><?php echo trim($val['G']);?></span></td>
-                                    <td><span class="min"><?php echo trim($val['H']);?></span></td>
-        							<td><span class="max"><?php echo trim($val['I']);?></span></td>
-        							<td><span class="length"><?php echo trim($val['J']);?></span></td>
-        							<td><span class="width"><?php echo trim($val['K']);?></span></td>
-        							<td><span class="height"><?php echo trim($val['L']);?></span></td>
-        							<td><span class="weight"><?php echo trim($val['M']);?></span></td>
+        							<td><span class="cost_bh"><?php echo trim($val['H']);?></span></td>
+                                    <td><span class="min"><?php echo trim($val['I']);?></span></td>
+        							<td><span class="max"><?php echo trim($val['J']);?></span></td>
+        							<td><span class="length"><?php echo trim($val['K']);?></span></td>
+        							<td><span class="width"><?php echo trim($val['L']);?></span></td>
+        							<td><span class="height"><?php echo trim($val['M']);?></span></td>
+        							<td><span class="weight"><?php echo trim($val['N']);?></span></td>
                                     <?php echo $tbody_custom; ?>
         						</tr>
         						<?php

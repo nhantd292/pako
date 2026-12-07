@@ -298,6 +298,7 @@ class ProductsTable extends DefaultTable
                 'trademark_id' => $arrData['trademark_id'],
                 'unit_id' => $arrData['unit_id'],
                 'cost_price' => $number->formatToData($arrData['cost_price']),
+                'cost_bh' => $number->formatToData($arrData['cost_bh']),
                 'min' => $number->formatToData($arrData['min']),
                 'max' => $number->formatToData($arrData['max']),
                 'length' => $number->formatToData($arrData['length']),
@@ -349,6 +350,9 @@ class ProductsTable extends DefaultTable
             }
             if(isset($arrData['cost_price'])) {
                 $data['cost_price'] = $number->formatToData($arrData['cost_price']);
+            }
+            if(isset($arrData['cost_bh'])) {
+                $data['cost_bh'] = $number->formatToData($arrData['cost_bh']);
             }
             if(isset($arrData['min'])) {
                 $data['min'] = $number->formatToData($arrData['min']);

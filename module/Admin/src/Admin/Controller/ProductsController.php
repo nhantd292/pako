@@ -362,6 +362,7 @@ class ProductsController extends ActionController
             array('field' => 'trademark_id', 'title' => 'Thương hiệu', 'type' => 'data_source', 'data_source' => $trademarks),
             array('field' => 'unit_id', 'title' => 'Đơn vị', 'type' => 'data_source', 'data_source' => $units),
             array('field' => 'cost_price', 'title' => 'Giá nhập'),
+            array('field' => 'cost_bh', 'title' => 'Giá vốn bán hàng'),
             array('field' => 'min', 'title' => 'SL tồn tối thiểu'),
             array('field' => 'max', 'title' => 'SL tồn tối đa'),
             array('field' => 'length', 'title' => 'Dài(cm)'),
@@ -464,6 +465,10 @@ class ProductsController extends ActionController
                 }
                 if (empty($this->_params['data']['cost_price'])) {
                     echo 'Thiếu giá nhập';
+                    return $this->response;
+                }
+                if (empty($this->_params['data']['cost_bh'])) {
+                    echo 'Thiếu giá vốn bán hàng';
                     return $this->response;
                 }
                 foreach ($customer_type as $key => $value) {
@@ -581,7 +586,8 @@ class ProductsController extends ActionController
                     }
 
                     echo 'Hoàn thành';
-                } else {
+                }
+                else {
                     # add products
                     $result_products = $this->getTable()->saveItem($this->_params, array('task' => 'add-item'));
                     # add price products
@@ -607,7 +613,8 @@ class ProductsController extends ActionController
 
                 return $this->response;
             }
-        } else {
+        }
+        else {
             if ($this->getRequest()->isPost()) {
                 $myForm->setData($this->_params['data']);
 
@@ -659,6 +666,7 @@ class ProductsController extends ActionController
             array('field' => 'code', 'title' => 'Mã sản phẩm'),
             array('field' => 'name', 'title' => 'Tên sản phẩm'),
             array('field' => 'cost_price', 'title' => 'Giá nhập'),
+            array('field' => 'cost_bh', 'title' => 'Giá vốn bán hàng'),
         );
 
         foreach ($customer_type as $key => $value) {
@@ -734,6 +742,10 @@ class ProductsController extends ActionController
                 }
                 if (empty($this->_params['data']['cost_price'])) {
                     echo 'Thiếu giá nhập';
+                    return $this->response;
+                }
+                if (empty($this->_params['data']['cost_bh'])) {
+                    echo 'Thiếu giá vốn bán hàng';
                     return $this->response;
                 }
                 foreach ($customer_type as $key => $value) {
