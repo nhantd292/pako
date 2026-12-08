@@ -95,7 +95,9 @@
 
             if($show_cost)
                 $column_cost = '<td class="text-right">'. number_format($item->cost) .$controlEditShipping.' </td>
-                                <td class="text-right">'. number_format($item->cost*$item->numbers) .' </td>';
+                                <td class="text-right">'. number_format($item->cost * $item->numbers) .' </td>
+                                <td class="text-right">'. number_format($item->cost_bh) .' </td>
+                                <td class="text-right">'. number_format($item->cost_bh * $item->numbers) .' </td>';
             else
                 $column_cost = '';
 
@@ -112,7 +114,7 @@
     							<td class="text-center">'. number_format($item->numbers_return) .'</td>
     							<td class="text-right">'. number_format($item->price) .'</td>
     							<td class="text-right">'. number_format($item->total) .'</td>
-    							<td class="text-right">'. number_format($item->numbers_return*$item->price) .'</td>
+    							<td class="text-right">'. number_format($item->numbers_return * $item->price) .'</td>
     							'.$column_cost.'
     							<td class="text-right">'. number_format($item->weight) .'</td>
     							<td >'. $item->categoryName .'</td>
@@ -136,7 +138,9 @@
     $xhtmlHead .= '<th class="text-right">Hoàn 1 phần<br><span class="text-red">'.number_format($this->total_return).'</span></th>';
     if($show_cost) {
         $xhtmlHead .= '<th class="text-center">Giá vốn</th>';
-        $xhtmlHead .= '<th class="text-right">Tổng Giá vốn<br><span class="text-red">'.number_format($this->total_cost).'</span></th>';
+        $xhtmlHead .= '<th class="text-right">Tổng Giá vốn<br><span class="text-red">'.number_format($this->total->total_cost).'</span></th>';
+        $xhtmlHead .= '<th class="text-center">Giá vốn BH</th>';
+        $xhtmlHead .= '<th class="text-right">Tổng Giá vốn BH<br><span class="text-red">'.number_format($this->total->total_cost_bh).'</span></th>';
     }
     $xhtmlHead .= '<th class="text-right">Trọng lượng</th>';
     $xhtmlHead .= '<th>Danh mục</th>';

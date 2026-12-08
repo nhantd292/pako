@@ -130,7 +130,7 @@ class ContractDetailController extends ActionController {
 
         $this->_viewModel['myForm']	                = $myForm;
         $this->_viewModel['items']                  = $this->getTable()->listItem($this->_params, array('task' => 'list-item'));
-        $this->_viewModel['total_cost']             = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-cost'))->total_cost;
+        $this->_viewModel['total']             = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-cost'));
         $this->_viewModel['total_return']           = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-return'))->total_return;
         $this->_viewModel['count']                  = $this->getTable()->countItem($this->_params, array('task' => 'list-item'));
         $this->_viewModel['user']                   = $this->getServiceLocator()->get('Admin\Model\UserTable')->listItem(null, array('task' => 'cache'));

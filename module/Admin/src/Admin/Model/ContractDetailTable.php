@@ -204,7 +204,8 @@ class ContractDetailTable extends DefaultTable {
 
                 // 1. CHỈ SELECT CỘT TỔNG (Dùng \Zend\Db\Sql\Expression)
                 $select->columns(array(
-                    'total_cost' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers * ' . TABLE_CONTRACT_DETAIL . '.cost)')
+                    'total_cost' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers * ' . TABLE_CONTRACT_DETAIL . '.cost)'),
+                    'total_cost_bh' => new \Zend\Db\Sql\Expression('COALESCE(SUM(' . TABLE_CONTRACT_DETAIL . '.numbers * ' . TABLE_CONTRACT_DETAIL . '.cost_bh), 0)'),
                 ));
 
                 // 2. GIỮ NGUYÊN CÁC JOIN (cần thiết để WHERE hoạt động, nhưng không cần lấy data nên để array rỗng)
@@ -272,7 +273,7 @@ class ContractDetailTable extends DefaultTable {
             return $result->current();
         }
 
-		# Lấy tổng số giá vốn trong tiêu đề của sản phẩm đã bán
+		# Lấy tổng số tiền hàng hoàn trong tiêu đề của sản phẩm đã bán
         if($options['task'] == 'list-item-total-return') {
             $result = $this->tableGateway->select(function (Select $select) use ($arrParam, $options){
                 $ssFilter   = $arrParam['ssFilter'];
