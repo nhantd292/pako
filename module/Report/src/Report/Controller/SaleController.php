@@ -2043,28 +2043,30 @@ class SaleController extends ActionController {
 
             $xhtmlItems = '';
             foreach ($key_sort as $key => $value){
-                $cost_html = '';
-                if ($show_cost) {
-                    $cost_html = '
-                                <td class="mask_currency text-right">'.$data_report[$value['id']]['cost_bh'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['profit_bh'].'</td>
-                                <td class="mask_currency text-right">'.$data_report[$value['id']]['cost'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['profit'].'</td>';
+                if ($data_report[$value['id']]['total_sales'] > 0) {
+                    $cost_html = '';
+                    if ($show_cost) {
+                        $cost_html = '
+                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost_bh'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit_bh'] . '</td>
+                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit'] . '</td>';
+                    }
+                    $xhtmlItems .= '<tr>
+        		                <th class="text-bold">' . $data_report[$value['id']]['name'] . '</th> <!--Tên nhân viên-->
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['total_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['total_fee_other'] . '</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_sales_part'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_fee_other'] . '</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_percent'] . '%</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_fee_other'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_reduce_sale'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['transport'] . '</td>';
+                    $xhtmlItems .= $cost_html;
+                    $xhtmlItems .= '</tr>';
                 }
-                $xhtmlItems .= '<tr>
-        		                <th class="text-bold">'.$data_report[$value['id']]['name'].'</th> <!--Tên nhân viên-->
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['total_sales'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['total_fee_other'].'</td> 
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['return_sales'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['return_sales_part'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['return_fee_other'].'</td> 
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['return_percent'].'%</td> 
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['complete_sales'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['complete_fee_other'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['complete_reduce_sale'].'</td>
-        						<td class="mask_currency text-right">'.$data_report[$value['id']]['transport'].'</td>';
-                $xhtmlItems .= $cost_html;
-                $xhtmlItems .=  '</tr>';
             }
             // Hiển thị dòng tổng tất cả.
             $cost_total_html = '';
