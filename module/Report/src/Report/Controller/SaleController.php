@@ -2038,17 +2038,20 @@ class SaleController extends ActionController {
                     }
                 }
             }
-            $curent_user_id = $this->_userInfo->getUserInfo('id');
-            $show_cost = $curent_user_id == '1111111111111111111111' || $curent_user_id == '2222222222222222222222' ? true : false;
+            $show_cost = $curent_user['id'] == '1111111111111111111111' || $curent_user['id'] == '2222222222222222222222' ? true : false;
+            $show_cost_bh = (in_array(SALE_COST_BH, $permission_ids) || $show_cost) ? true : false;
 
             $xhtmlItems = '';
             foreach ($key_sort as $key => $value){
                 if ($data_report[$value['id']]['total_sales'] > 0) {
                     $cost_html = '';
+                    if ($show_cost_bh) {
+                        $cost_bh_html = '
+                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost_bh'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit_bh'] . '</td>';
+                    }
                     if ($show_cost) {
                         $cost_html = '
-                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost_bh'] . '</td>
-        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit_bh'] . '</td>
                                 <td class="mask_currency text-right">' . $data_report[$value['id']]['cost'] . '</td>
         						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit'] . '</td>';
                     }
@@ -2064,17 +2067,19 @@ class SaleController extends ActionController {
         						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_fee_other'] . '</td>
         						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_reduce_sale'] . '</td>
         						<td class="mask_currency text-right">' . $data_report[$value['id']]['transport'] . '</td>';
+                    $xhtmlItems .= $cost_bh_html;
                     $xhtmlItems .= $cost_html;
                     $xhtmlItems .= '</tr>';
                 }
             }
             // Hiển thị dòng tổng tất cả.
             $cost_total_html = '';
+            if ($show_cost_bh) {
+                $cost_bh_total_html = '<td class="mask_currency text-right">' . $data_report['total']['cost_bh'] . '</td>
+        						    <td class="mask_currency text-right">' . $data_report['total']['profit_bh'] . '</td>';
+            }
             if ($show_cost) {
-                $cost_total_html = '
-                                    <td class="mask_currency text-right">'.$data_report['total']['cost_bh'].'</td>
-        						    <td class="mask_currency text-right">'.$data_report['total']['profit_bh'].'</td>
-                                    <td class="mask_currency text-right">'.$data_report['total']['cost'].'</td>
+                $cost_total_html = '<td class="mask_currency text-right">'.$data_report['total']['cost'].'</td>
         						    <td class="mask_currency text-right">'.$data_report['total']['profit'].'</td>';
             }
             $xhtmlItems .= '<tr class="text-bold text-red">
@@ -2089,14 +2094,18 @@ class SaleController extends ActionController {
         						<td class="mask_currency text-right">'.$data_report['total']['complete_fee_other'].'</td> 
         						<td class="mask_currency text-right">'.$data_report['total']['complete_reduce_sale'].'</td>
         						<td class="mask_currency text-right">'.$data_report['total']['transport'].'</td>';
+            $xhtmlItems .= $cost_bh_total_html;
             $xhtmlItems .= $cost_total_html;
             $xhtmlItems .= '</tr>';
 
-            $cost_header_html = '';
+            $cost_header_html = $cost_bh_header_html = '';
+            if ($show_cost_bh) {
+                $cost_bh_header_html = '
+                                    <th class="text-center" rowspan="2">Giá vốn BH</th>
+                            		<th class="text-center" rowspan="2">Lợi nhuận gộp BH</th>';
+            }
             if ($show_cost) {
                 $cost_header_html = '
-                                    <th class="text-center" rowspan="2">Giá vốn BH</th>
-                            		<th class="text-center" rowspan="2">Lợi nhuận gộp BH</th>
                                     <th class="text-center" rowspan="2">Giá vốn</th>
                             		<th class="text-center" rowspan="2">Lợi nhuận gộp</th>';
             }
@@ -2107,6 +2116,7 @@ class SaleController extends ActionController {
                             					<th class="text-center" colspan="4">Hoàn</th>
                             					<th class="text-center" colspan="3">Thành công</th>
                             					<th class="text-center" rowspan="2">Phí vận chuyển</th>
+                            					'.$cost_bh_header_html.'
                             					'.$cost_header_html.'
                         					</tr>
                         				    <tr>

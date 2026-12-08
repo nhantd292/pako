@@ -160,6 +160,7 @@ define('GROUP_SALES_LEADER', 'group-sales-leader'); // Trưởng nhóm Sales
 define('CHECK_MANAGER', 'check_manager'); // Quản lý giục đơn
 define('REDUCE', 'reduce');
 define('REDUCE_VIETTEL', 'reduce_viettel');
+define('SALE_COST_BH', 'sale_cost_bh'); // Xem giá vốn bán hàng.
 
 // status code
 define('STATUS_CONTACT_CANCEL', 'huy');
