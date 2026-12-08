@@ -71,6 +71,9 @@ UPDATE x_contract c
         ELSE 1
 END;
 
+-- Cập nhật giá vốn sản phẩm trong bảng chi tiết đơn hàng theo giá vốn trong bảng sản phẩm
+UPDATE x_contract_detail AS d INNER JOIN x_products AS p ON p.id = d.product_id SET d.cost = p.cost_price;
+
 -- Tìm ra những đơn hàng mà tổng giá vốn trong đơn hàng khác với tổng giá vốn của tất cả các sản phẩm trong chi tiết đơn hàng.
 SELECT
     c.id AS contract_id,
@@ -85,3 +88,17 @@ GROUP BY
     c.cost_price_total
 HAVING
         c.cost_price_total <> COALESCE(SUM(d.numbers * d.cost), 0);
+
+-- Cập nhật giá vốn bán hàng cho bảng chi tiết đơn hàng
+UPDATE x_contract_detail AS d INNER JOIN x_products AS p ON p.id = d.product_id SET d.cost_bh = p.cost_bh;
+
+-- Cập nhật tổng giá vốn bán hàng cho bảng đơn hàng
+UPDATE x_contract AS c
+    LEFT JOIN (
+    SELECT
+    contract_id,
+    SUM(COALESCE(numbers, 0) * COALESCE(cost_bh, 0)) AS total_bh
+    FROM x_contract_detail
+    GROUP BY contract_id
+    ) AS d ON c.id = d.contract_id
+    SET c.cost_bh_total = COALESCE(d.total_bh, 0);

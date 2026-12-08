@@ -1909,6 +1909,8 @@ class SaleController extends ActionController {
                 $data_report[$value['id']]['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
                 $data_report[$value['id']]['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
                 $data_report[$value['id']]['transport']             = 0; // % phí vận chuyển
+                $data_report[$value['id']]['cost_bh']               = 0; // giá vốn
+                $data_report[$value['id']]['profit_bh']             = 0; // Lợi nhuận
                 $data_report[$value['id']]['cost']                  = 0; // giá vốn
                 $data_report[$value['id']]['profit']                = 0; // Lợi nhuận
             }
@@ -1923,6 +1925,8 @@ class SaleController extends ActionController {
             $data_report['total']['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
             $data_report['total']['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
             $data_report['total']['transport']             = 0; // % phí vận chuyển
+            $data_report['total']['cost_bh']               = 0; // giá vốn
+            $data_report['total']['profit_bh']             = 0; // Lợi nhuận
             $data_report['total']['cost']                  = 0; // giá vốn
             $data_report['total']['profit']                = 0; // Lợi nhuận
 
@@ -1958,6 +1962,9 @@ class SaleController extends ActionController {
                         // Tổng giá vốn
                         $data_report[$value['user_id']]['cost'] += $value['cost_price_total'];
                         $data_report['total']['cost'] += $value['cost_price_total'];
+                        // Tổng giá vốn BH
+                        $data_report[$value['user_id']]['cost_bh'] += $value['cost_bh_total'];
+                        $data_report['total']['cost_bh'] += $value['cost_bh_total'];
                     }
 
                     // Doanh số Hoàn
@@ -2006,9 +2013,11 @@ class SaleController extends ActionController {
             foreach ($data_report as $key => $value){
                 $percent_return  = ($value['total_sales'] > 0 ? round(($value['return_sales'] + $value['return_sales_part']) / $value['total_sales'] * 100, 2) : 0);
                 $profit  = $value['complete_sales'] - $value['complete_reduce_sale'] - $value['transport'] - $value['cost'];
+                $profit_bh  = $value['complete_sales'] - $value['complete_reduce_sale'] - $value['transport'] - $value['cost_bh'];
 
-                $data_report[$key]['return_percent']  = $percent_return;
-                $data_report[$key]['profit']  = $profit;
+                $data_report[$key]['return_percent']    = $percent_return;
+                $data_report[$key]['profit']            = $profit;
+                $data_report[$key]['profit_bh']         = $profit_bh;
             }
             // sắp xếp theo doanh tổng doanh thu
             $key_sort = [];
@@ -2037,6 +2046,8 @@ class SaleController extends ActionController {
                 $cost_html = '';
                 if ($show_cost) {
                     $cost_html = '
+                                <td class="mask_currency text-right">'.$data_report[$value['id']]['cost_bh'].'</td>
+        						<td class="mask_currency text-right">'.$data_report[$value['id']]['profit_bh'].'</td>
                                 <td class="mask_currency text-right">'.$data_report[$value['id']]['cost'].'</td>
         						<td class="mask_currency text-right">'.$data_report[$value['id']]['profit'].'</td>';
                 }
@@ -2059,6 +2070,8 @@ class SaleController extends ActionController {
             $cost_total_html = '';
             if ($show_cost) {
                 $cost_total_html = '
+                                    <td class="mask_currency text-right">'.$data_report['total']['cost_bh'].'</td>
+        						    <td class="mask_currency text-right">'.$data_report['total']['profit_bh'].'</td>
                                     <td class="mask_currency text-right">'.$data_report['total']['cost'].'</td>
         						    <td class="mask_currency text-right">'.$data_report['total']['profit'].'</td>';
             }
@@ -2080,6 +2093,8 @@ class SaleController extends ActionController {
             $cost_header_html = '';
             if ($show_cost) {
                 $cost_header_html = '
+                                    <th class="text-center" rowspan="2">Giá vốn BH</th>
+                            		<th class="text-center" rowspan="2">Lợi nhuận gộp BH</th>
                                     <th class="text-center" rowspan="2">Giá vốn</th>
                             		<th class="text-center" rowspan="2">Lợi nhuận gộp</th>';
             }
