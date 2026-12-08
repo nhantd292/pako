@@ -1856,7 +1856,7 @@ class SaleController extends ActionController {
         return $viewModel;
     }
 
-    // Báo cáo sale 4: Báo cáo doanh số sales
+    // Báo cáo sale 4: Báo cáo doanh số sales theo nhân viên
     public function sale4Action() {
         $date_format     = new \ZendX\Functions\Date();
         $ssFilter = new Container(__CLASS__ . str_replace('-', '_', $this->_params['action']));
@@ -2112,6 +2112,322 @@ class SaleController extends ActionController {
             $result['reportTable'] = '<thead>
                         				    <tr>
                             					<th class="text-center fix-head" rowspan="2">Tên nhân viên</th>
+                            					<th class="text-center" colspan="2">Tổng doanh số</th>
+                            					<th class="text-center" colspan="4">Hoàn</th>
+                            					<th class="text-center" colspan="3">Thành công</th>
+                            					<th class="text-center" rowspan="2">Phí vận chuyển</th>
+                            					'.$cost_bh_header_html.'
+                            					'.$cost_header_html.'
+                        					</tr>
+                        				    <tr>
+                            					<th class="text-center">Doanh số</th>
+                            					<th class="text-center">Thu khác + VAT</th>
+                            					<th class="text-center">Hoàn tất cả</th>
+                            					<th class="text-center">Hoàn 1 phần</th>
+                            					<th class="text-center">Thu khác + VAT</th>
+                            					<th class="text-center">% Hoàn</th>
+                            					<th class="text-center">Doanh số</th>
+                            					<th class="text-center">Thu khác + VAT</th>
+                            					<th class="text-center">Giảm trừ doanh thu</th>
+                        					</tr>
+                        				</thead>
+                        				<tbody>
+                        				    '. $xhtmlItems .'
+                        				</tbody>';
+
+            echo json_encode($result);
+
+            return $this->response;
+        }
+        else {
+            // Khai báo giá trị ngày tháng
+            $default_date_begin     = date('01/m/Y');
+            $default_date_end       = date('t/m/Y');
+
+            $ssFilter->report                       = $ssFilter->report ? $ssFilter->report : array();
+            $ssFilter->report['date_begin']         = $ssFilter->report['date_begin'] ? $ssFilter->report['date_begin'] : $default_date_begin;
+            $ssFilter->report['date_end']           = $ssFilter->report['date_end'] ? $ssFilter->report['date_end'] : $default_date_end;
+            $ssFilter->report['sale_branch_id']     = $ssFilter->report['sale_branch_id'] ? $ssFilter->report['sale_branch_id'] : $this->_userInfo->getUserInfo('sale_branch_id');
+            $ssFilter->report['sale_group_id']      = $ssFilter->report['sale_group_id'] ? $ssFilter->report['sale_group_id'] : $this->_userInfo->getUserInfo('sale_group_id');
+            $ssFilter->report['sale_id']            = $ssFilter->report['sale_id'] ? $ssFilter->report['sale_id'] : '';
+            $ssFilter->report['customer_type']      = $ssFilter->report['customer_type'] ? $ssFilter->report['customer_type'] : '';
+            $ssFilter->report['product_group_id']   = $ssFilter->report['product_group_id'] ? $ssFilter->report['product_group_id'] : '';
+            $ssFilter->report['customer_id'] = $ssFilter->report['customer_id'] ? $ssFilter->report['customer_id'] : '';
+
+            // Set giá trị cho form
+            $myForm	= new \Report\Form\Sales\Sales($this->getServiceLocator(), $ssFilter->report);
+            $myForm->setData($ssFilter->report);
+
+            $this->_viewModel['params']         = $this->_params;
+            $this->_viewModel['myForm']         = $myForm;
+            $this->_viewModel['saleGroup']      = $this->getServiceLocator()->get('Admin\Model\DocumentTable')->listItem(array('where' => array('code' => 'lists-group')), array('task' => 'cache'));
+            $this->_viewModel['caption']        = 'Báo cáo doanh thu sale';
+        }
+
+        $viewModel = new ViewModel($this->_viewModel);
+        $viewModel->setTerminal(true);
+
+        return $viewModel;
+    }
+
+    // Báo cáo sale 4: Báo cáo doanh số sales theo khách hàng
+    public function sale5Action() {
+        $date_format     = new \ZendX\Functions\Date();
+        $ssFilter = new Container(__CLASS__ . str_replace('-', '_', $this->_params['action']));
+
+        if($this->getRequest()->isPost()) {
+            // Lấy giá trị post từ filter
+            $this->_params['data'] = $this->getRequest()->getPost()->toArray();
+
+            // Quyền user
+            $curent_user = $this->_userInfo->getUserInfo();
+            $permission_ids = explode(',', $curent_user['permission_ids']);
+            if(!in_array(SYSTEM, $permission_ids) && !in_array(ADMIN, $permission_ids) && !in_array(MANAGER, $permission_ids)){
+                if(in_array(GDCN, $permission_ids)){
+                    $this->_params['data']['sale_branch_id'] = $curent_user['sale_branch_id'];
+                }
+                elseif (in_array(GROUP_SALES_LEADER, $permission_ids) || in_array(GROUP_MKT_LEADER, $permission_ids)){
+                    $this->_params['data']['sale_branch_id'] = $curent_user['sale_branch_id'];
+                    $this->_params['data']['sale_group_id'] = $curent_user['sale_group_id'];
+                    if(in_array(GROUP_MKT_LEADER, $permission_ids)){
+                        $this->_params['data']['sale_group_id'] = $curent_user['branch_sale_group_id'];
+                    }
+                }
+                else{
+                    $this->_params['data']['sale_id'] = $curent_user['id'];
+                }
+            }
+            // Gán dữ liệu lọc vào session
+            $ssFilter->report['date_begin']         = $this->_params['data']['date_begin'];
+            $ssFilter->report['date_end']           = $this->_params['data']['date_end'];
+            $ssFilter->report['sale_branch_id']     = $this->_params['data']['sale_branch_id'];
+            $ssFilter->report['sale_group_id']      = $this->_params['data']['sale_group_id'];
+            $ssFilter->report['sale_id']            = $this->_params['data']['sale_id'];
+            $ssFilter->report['product_group_id']   = $this->_params['data']['product_group_id'];
+            $ssFilter->report['customer_type']      = $this->_params['data']['customer_type'];
+            $ssFilter->report['customer_id']        = $this->_params['data']['customer_id'];
+
+//            $sales = $this->getServiceLocator()->get('Admin\Model\UserTable')->report($this->_params, array('task' => 'list-sale'));
+//
+//            // Tạo mảng lưu báo cáo.
+//            $data_report = [];
+//            foreach ($sales as $key => $value) {
+////                $data_report[$value['id']]['name']                  = $value['name'];
+//                $data_report[$value['id']]['total_sales']           = 0; // Tổng doanh số - Doanh số
+//                $data_report[$value['id']]['total_fee_other']       = 0; // Tổng doanh số - Thu khác + vat
+//                $data_report[$value['id']]['return_sales']          = 0; // Doanh số hoàn - Trạng thái hoàn
+//                $data_report[$value['id']]['return_sales_part']     = 0; // Doanh số hoàn - Hoàn 1 phần
+//                $data_report[$value['id']]['return_fee_other']      = 0; // Doanh số hoàn - Thu khác + vat
+//                $data_report[$value['id']]['return_percent']        = 0; // % hoàn
+//                $data_report[$value['id']]['complete_sales']        = 0; // Doanh số thành công - Doanh số
+//                $data_report[$value['id']]['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
+//                $data_report[$value['id']]['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
+//                $data_report[$value['id']]['transport']             = 0; // % phí vận chuyển
+//                $data_report[$value['id']]['cost_bh']               = 0; // giá vốn
+//                $data_report[$value['id']]['profit_bh']             = 0; // Lợi nhuận
+//                $data_report[$value['id']]['cost']                  = 0; // giá vốn
+//                $data_report[$value['id']]['profit']                = 0; // Lợi nhuận
+//            }
+////            $data_report['total']['name']                  = "Tổng";
+//            $data_report['total']['total_sales']           = 0; // Tổng doanh số - Doanh số
+//            $data_report['total']['total_fee_other']       = 0; // Tổng doanh số - Thu khác + vat
+//            $data_report['total']['return_sales']          = 0; // Doanh số hoàn - trạng thái hoàn
+//            $data_report['total']['return_sales_part']     = 0; // Doanh số hoàn - hoàn 1 phần
+//            $data_report['total']['return_fee_other']      = 0; // Doanh số hoàn - Thu khác + vat
+//            $data_report['total']['return_percent']        = 0; // % hoàn
+//            $data_report['total']['complete_sales']        = 0; // Doanh số thành công - Doanh số
+//            $data_report['total']['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
+//            $data_report['total']['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
+//            $data_report['total']['transport']             = 0; // % phí vận chuyển
+//            $data_report['total']['cost_bh']               = 0; // giá vốn
+//            $data_report['total']['profit_bh']             = 0; // Lợi nhuận
+//            $data_report['total']['cost']                  = 0; // giá vốn
+//            $data_report['total']['profit']                = 0; // Lợi nhuận
+
+            // Lấy dữ liệu doanh số.
+            $where_contract = array(
+                'filter_date_begin'         => $ssFilter->report['date_begin'],
+                'filter_date_end'           => $ssFilter->report['date_end'],
+                'filter_product_group_id'   => $ssFilter->report['product_group_id'],
+                'filter_customer_type'      => $ssFilter->report['customer_type'],
+                'sale_id'                   => $ssFilter->report['sale_id'],
+                'filter_customer_id'        => $ssFilter->report['customer_id'],
+                'date_type'                 => "shipped_date",
+            );
+            $contracts = $this->getServiceLocator()->get('Admin\Model\ContractTable')->report(array('ssFilter' => $where_contract), array('task' => 'join-contact'));
+            $data_report = array();
+
+            foreach ($contracts as $key => $value){
+                $vat = $value['option_vat'] == 'yes' ? $value['vat'] : 0 ;
+
+                $data_report[$value['contact_id']]['name'] = $value['contact_name'].' - '.$value['contact_phone'];
+                $data_report['total']['name'] = 'Tổng';
+
+                # Tổng Doanh Số
+                if ($value['state'] != CANCEL_STATUS) {
+                    # Doanh số
+                    $data_report[$value['contact_id']]['total_sales'] += $value['price_total'] - ($vat);
+                    $data_report['total']['total_sales'] += $value['price_total'] - ($vat);
+                    # Thu khác + VAT
+                    $data_report[$value['contact_id']]['total_fee_other'] += $value['fee_other'] + $vat;
+                    $data_report['total']['total_fee_other'] += $value['fee_other'] + $vat;
+
+                    // Phí vận chuyển
+                    $data_report[$value['contact_id']]['transport'] += $value['fee_shipp'];
+                    $data_report['total']['transport'] += $value['fee_shipp'];
+                    // Tổng giá vốn
+                    $data_report[$value['contact_id']]['cost'] += $value['cost_price_total'];
+                    $data_report['total']['cost'] += $value['cost_price_total'];
+                    // Tổng giá vốn BH
+                    $data_report[$value['contact_id']]['cost_bh'] += $value['cost_bh_total'];
+                    $data_report['total']['cost_bh'] += $value['cost_bh_total'];
+                }
+
+                // Doanh số Hoàn
+                if ($value['state'] == RETURN_STATUS || $value['return_status'] == 2) {
+                    # Doanh số
+                    $data_report[$value['contact_id']]['return_sales'] += $value['price_total'] - $vat;
+                    $data_report['total']['return_sales'] += $value['price_total'] - $vat;
+                    # Thu khác + VAT
+                    $data_report[$value['contact_id']]['return_fee_other'] += $value['fee_other'] + $vat;
+                    $data_report['total']['return_fee_other'] += $value['fee_other'] + $vat;
+                }
+
+                // DS thành công
+                if ($value['state'] == COMPLETE_STATUS) {
+                    # Doanh số
+                    $data_report[$value['contact_id']]['complete_sales'] += $value['price_total'] - $vat;
+                    $data_report['total']['complete_sales'] += $value['price_total'] - $vat;
+                    # Thu khác + VAT
+                    $data_report[$value['contact_id']]['complete_fee_other'] += $value['fee_other'] + $vat;
+                    $data_report['total']['complete_fee_other'] += $value['fee_other'] + $vat;
+                    // Giảm trừ doanh thu
+                    $data_report[$value['contact_id']]['complete_reduce_sale'] += $value['price_reduce_sale'];
+                    $data_report['total']['complete_reduce_sale'] += $value['price_reduce_sale'];
+                }
+
+            }
+
+            // Lấy dữ liệu doanh số hoàn 1 phần.
+            $where_contract_return = array(
+                'filter_date_begin'         => $ssFilter->report['date_begin'],
+                'filter_date_end'           => $ssFilter->report['date_end'],
+                'filter_sale_id'            => $ssFilter->report['sale_id'],
+                'filter_customer_id'        => $ssFilter->report['customer_id'],
+            );
+            $contracts_return = $this->getServiceLocator()->get('Admin\Model\ContractTable')->report(array('ssFilter' => $where_contract_return), array('task' => 'list-contact-total-return'));
+            foreach ($contracts_return as $value) {
+                # Cộng thêm đơn hoàn một phần
+                $data_report[$value['contact_id']]['return_sales_part'] += $value['total_return'];
+                $data_report['total']['return_sales_part'] += $value['total_return'];
+
+                $data_report[$value['contact_id']]['complete_sales'] -= $value['total_return'];
+                $data_report['total']['complete_sales'] -= $value['total_return'];
+            }
+
+            // Tham số bảng báo cáo
+            foreach ($data_report as $key => $value){
+                $percent_return  = ($value['total_sales'] > 0 ? round(($value['return_sales'] + $value['return_sales_part']) / $value['total_sales'] * 100, 2) : 0);
+                $profit  = $value['complete_sales'] - $value['complete_reduce_sale'] - $value['transport'] - $value['cost'];
+                $profit_bh  = $value['complete_sales'] - $value['complete_reduce_sale'] - $value['transport'] - $value['cost_bh'];
+
+                $data_report[$key]['return_percent']    = $percent_return;
+                $data_report[$key]['profit']            = $profit;
+                $data_report[$key]['profit_bh']         = $profit_bh;
+            }
+            // sắp xếp theo doanh tổng doanh thu
+            $key_sort = [];
+            $i = 0;
+            foreach ($data_report as $key => $value) {
+                if($key != 'total'){
+                    $key_sort[$i]['id'] = $key;
+                    $key_sort[$i]['total_sales'] = $data_report[$key]['total_sales'];
+                    $i++;
+                }
+            }
+            for($i = 0; $i < count($key_sort) - 1; $i++){
+                for($j = $i+1; $j < count($key_sort); $j++){
+                    if($key_sort[$i]['total_sales'] < $key_sort[$j]['total_sales']){
+                        $tm           = $key_sort[$i];
+                        $key_sort[$i] = $key_sort[$j];
+                        $key_sort[$j] = $tm;
+                    }
+                }
+            }
+            $show_cost = $curent_user['id'] == '1111111111111111111111' || $curent_user['id'] == '2222222222222222222222' ? true : false;
+            $show_cost_bh = (in_array(SALE_COST_BH, $permission_ids) || $show_cost) ? true : false;
+
+            $xhtmlItems = '';
+            foreach ($key_sort as $key => $value){
+                if ($data_report[$value['id']]['total_sales'] > 0) {
+                    $cost_html = '';
+                    if ($show_cost_bh) {
+                        $cost_bh_html = '
+                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost_bh'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit_bh'] . '</td>';
+                    }
+                    if ($show_cost) {
+                        $cost_html = '
+                                <td class="mask_currency text-right">' . $data_report[$value['id']]['cost'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['profit'] . '</td>';
+                    }
+                    $xhtmlItems .= '<tr>
+        		                <th class="text-bold">' . $data_report[$value['id']]['name'] . '</th> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['total_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['total_fee_other'] . '</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_sales_part'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_fee_other'] . '</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['return_percent'] . '%</td> 
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_sales'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_fee_other'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['complete_reduce_sale'] . '</td>
+        						<td class="mask_currency text-right">' . $data_report[$value['id']]['transport'] . '</td>';
+                    $xhtmlItems .= $cost_bh_html;
+                    $xhtmlItems .= $cost_html;
+                    $xhtmlItems .= '</tr>';
+                }
+            }
+            // Hiển thị dòng tổng tất cả.
+            $cost_total_html = '';
+            if ($show_cost_bh) {
+                $cost_bh_total_html = '<td class="mask_currency text-right">' . $data_report['total']['cost_bh'] . '</td>
+        						    <td class="mask_currency text-right">' . $data_report['total']['profit_bh'] . '</td>';
+            }
+            if ($show_cost) {
+                $cost_total_html = '<td class="mask_currency text-right">'.$data_report['total']['cost'].'</td>
+        						    <td class="mask_currency text-right">'.$data_report['total']['profit'].'</td>';
+            }
+            $xhtmlItems .= '<tr class="text-bold text-red">
+        		                <th class="text-bold">'.$data_report['total']['name'].'</th> 
+        						<td class="mask_currency text-right">'.$data_report['total']['total_sales'].'</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['total_fee_other'].'</td> 
+        						<td class="mask_currency text-right">'.$data_report['total']['return_sales'].'</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['return_sales_part'].'</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['return_fee_other'].'</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['return_percent'].'%</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['complete_sales'].'</td> 
+        						<td class="mask_currency text-right">'.$data_report['total']['complete_fee_other'].'</td> 
+        						<td class="mask_currency text-right">'.$data_report['total']['complete_reduce_sale'].'</td>
+        						<td class="mask_currency text-right">'.$data_report['total']['transport'].'</td>';
+            $xhtmlItems .= $cost_bh_total_html;
+            $xhtmlItems .= $cost_total_html;
+            $xhtmlItems .= '</tr>';
+
+            $cost_header_html = $cost_bh_header_html = '';
+            if ($show_cost_bh) {
+                $cost_bh_header_html = '
+                                    <th class="text-center" rowspan="2">Giá vốn BH</th>
+                            		<th class="text-center" rowspan="2">Lợi nhuận gộp BH</th>';
+            }
+            if ($show_cost) {
+                $cost_header_html = '
+                                    <th class="text-center" rowspan="2">Giá vốn</th>
+                            		<th class="text-center" rowspan="2">Lợi nhuận gộp</th>';
+            }
+            $result['reportTable'] = '<thead>
+                        				    <tr>
+                            					<th class="text-center fix-head" rowspan="2">Khách hàng</th>
                             					<th class="text-center" colspan="2">Tổng doanh số</th>
                             					<th class="text-center" colspan="4">Hoàn</th>
                             					<th class="text-center" colspan="3">Thành công</th>

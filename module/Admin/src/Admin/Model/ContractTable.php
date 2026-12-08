@@ -4346,6 +4346,8 @@ class ContractTable extends DefaultTable {
 
 	            $select -> join(TABLE_CONTACT, TABLE_CONTACT .'.id = '. TABLE_CONTRACT .'.contact_id',
         	                array(
+        	                    'contact_name' => 'name',
+        	                    'contact_phone' => 'phone',
         	                    'contact_date' => 'date',
         	                    'contact_created' => 'created',
         	                    'contact_marketer_id' => 'marketer_id',
@@ -4508,7 +4510,6 @@ class ContractTable extends DefaultTable {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_customer_id']);
                 }
 
-
                 // 4. GROUP BY USER_ID
                 $select->group(array(
                     TABLE_CONTRACT . '.user_id'
@@ -4516,6 +4517,62 @@ class ContractTable extends DefaultTable {
             });
 
             // Kết quả nhóm theo user_id nên sẽ trả ra nhiều dòng (mỗi dòng 1 user_id),
+            // do đó ta return trực tiếp kết quả chứ không dùng current()
+            return $result;
+        }
+
+        # Lấy tổng số tiền đã trả hàng group_by theo contact_id
+        if($options['task'] == 'list-contact-total-return') {
+            $result = $this->tableGateway->select(function (Select $select) use ($arrParam, $options){
+                $ssFilter   = $arrParam['ssFilter'];
+                $date       = new \ZendX\Functions\Date();
+
+                // 1. SELECT CỘT contact_id VÀ TỔNG (Dùng \Zend\Db\Sql\Expression)
+                $select->columns(array(
+                    'contact_id',
+                    'total_return' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.price)'),
+                    'total_cost' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.cost)'),
+                ));
+
+                // 2. JOIN BẢNG DETAIL
+                $select->join(
+                    TABLE_CONTRACT_DETAIL,
+                    TABLE_CONTRACT .'.id = '. TABLE_CONTRACT_DETAIL .'.contract_id',
+                    array(),
+                    'inner'
+                );
+
+                // 3. CÁC ĐIỀU KIỆN WHERE TỪ CÂU LỆNH SQL CỦA BẠN
+                $select->where->greaterThan(TABLE_CONTRACT_DETAIL . '.numbers_return', 0);
+                $select -> where -> equalTo(TABLE_CONTRACT .'.delete', 0);
+
+                if(!empty($ssFilter['filter_date_begin']) && !empty($ssFilter['filter_date_end'])) {
+                    $select -> where -> NEST
+                        -> greaterThanOrEqualTo(TABLE_CONTRACT .'.shipped_date', $date->formatToData($ssFilter['filter_date_begin']))
+                        ->AND
+                        -> lessThanOrEqualTo(TABLE_CONTRACT .'.shipped_date', $date->formatToData($ssFilter['filter_date_end']. ' 23:59:59') )
+                        -> UNNEST;
+                } elseif (!empty($ssFilter['filter_date_begin'])) {
+                    $select->where->greaterThanOrEqualTo(TABLE_CONTRACT .'.shipped_date', $date->formatToData($ssFilter['filter_date_begin']));
+                } elseif (!empty($ssFilter['filter_date_end'])) {
+                    $select->where->lessThanOrEqualTo(TABLE_CONTRACT .'.shipped_date', $date->formatToData($ssFilter['filter_date_end']. ' 23:59:59') );
+                }
+
+                if(!empty($ssFilter['filter_sale_id'])) {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_sale_id']);
+                }
+
+                if(!empty($ssFilter['filter_customer_id'])) {
+                    $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_customer_id']);
+                }
+
+                // 4. GROUP BY contact_id
+                $select->group(array(
+                    TABLE_CONTRACT . '.contact_id'
+                ));
+            });
+
+            // Kết quả nhóm theo contact_id nên sẽ trả ra nhiều dòng (mỗi dòng 1 contact_id),
             // do đó ta return trực tiếp kết quả chứ không dùng current()
             return $result;
         }

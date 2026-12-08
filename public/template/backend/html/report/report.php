@@ -92,7 +92,10 @@ $is_accounting = true;
                 </a>
                 <ul class="sub-menu">
                     <li>
-                        <a href="<?php echo $this->url('routeReport/default', array('controller' => 'index', 'action' => 'index', 'id' => 'sale', 'code' => 'sale4'));?>"><i class="fa fa-dot-circle-o"></i> Báo cáo doanh số sale</a>
+                        <a href="<?php echo $this->url('routeReport/default', array('controller' => 'index', 'action' => 'index', 'id' => 'sale', 'code' => 'sale4'));?>"><i class="fa fa-dot-circle-o"></i> Báo cáo doanh số theo sale</a>
+                    </li>
+                    <li>
+                        <a href="<?php echo $this->url('routeReport/default', array('controller' => 'index', 'action' => 'index', 'id' => 'sale', 'code' => 'sale5'));?>"><i class="fa fa-dot-circle-o"></i> Báo cáo doanh số theo KH</a>
                     </li>
 <!--                    <li>-->
 <!--                        <a href="--><?php //echo $this->url('routeReport/default', array('controller' => 'index', 'action' => 'index', 'id' => 'sale', 'code' => 'share'));?><!--"><i class="fa fa-dot-circle-o"></i> Báo cáo nhận số - Tỉ lệ chốt</a>-->
