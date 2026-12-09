@@ -36,6 +36,7 @@ class ContractDetailController extends ActionController {
         $this->_params['ssFilter']['filter_send_ghtk']      = $ssFilter->filter_send_ghtk;
         $this->_params['ssFilter']['filter_category']       = $ssFilter->filter_category;
         $this->_params['ssFilter']['filter_product']        = $ssFilter->filter_product;
+        $this->_params['ssFilter']['filter_customer_id']    = $ssFilter->filter_customer_id;
 
         // Thiết lập lại thông số phân trang
         $this->_paginator['itemCountPerPage'] = !empty($ssFilter->pagination_option) ? $ssFilter->pagination_option : $this->_paginator['itemCountPerPage'];
@@ -75,6 +76,7 @@ class ContractDetailController extends ActionController {
             $ssFilter->filter_send_ghtk 	    = $data['filter_send_ghtk'];
             $ssFilter->filter_category 	        = $data['filter_category'];
             $ssFilter->filter_product 	        = $data['filter_product'];
+            $ssFilter->filter_customer_id 	    = $data['filter_customer_id'];
 
             $ssFilter->filter_sale_group = $data['filter_sale_group'];
             if(!empty($data['filter_sale_branch'])) {
@@ -130,7 +132,7 @@ class ContractDetailController extends ActionController {
 
         $this->_viewModel['myForm']	                = $myForm;
         $this->_viewModel['items']                  = $this->getTable()->listItem($this->_params, array('task' => 'list-item'));
-        $this->_viewModel['total']             = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-cost'));
+        $this->_viewModel['total']                  = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-cost'));
         $this->_viewModel['total_return']           = $this->getTable()->listItem($this->_params, array('task' => 'list-item-total-return'))->total_return;
         $this->_viewModel['count']                  = $this->getTable()->countItem($this->_params, array('task' => 'list-item'));
         $this->_viewModel['user']                   = $this->getServiceLocator()->get('Admin\Model\UserTable')->listItem(null, array('task' => 'cache'));

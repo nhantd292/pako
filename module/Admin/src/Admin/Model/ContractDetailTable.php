@@ -27,6 +27,10 @@ class ContractDetailTable extends DefaultTable {
                     $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_contact_id']);
                 }
 
+                if(isset($ssFilter['filter_customer_id']) && $ssFilter['filter_customer_id'] != '') {
+                    $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_customer_id']);
+                }
+
                 if(isset($ssFilter['filter_user']) && $ssFilter['filter_user'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.user_id', $ssFilter['filter_user']);
                 }
@@ -133,6 +137,10 @@ class ContractDetailTable extends DefaultTable {
                     $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_contact_id']);
                 }
 
+                if(isset($ssFilter['filter_customer_id']) && $ssFilter['filter_customer_id'] != '') {
+                    $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_customer_id']);
+                }
+
                 if(isset($ssFilter['filter_user']) && $ssFilter['filter_user'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.user_id', $ssFilter['filter_user']);
                 }
@@ -218,6 +226,9 @@ class ContractDetailTable extends DefaultTable {
                 if(isset($ssFilter['filter_contact_id']) && $ssFilter['filter_contact_id'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_contact_id']);
                 }
+                if(isset($ssFilter['filter_customer_id']) && $ssFilter['filter_customer_id'] != '') {
+                    $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_customer_id']);
+                }
                 if(isset($ssFilter['filter_user']) && $ssFilter['filter_user'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.user_id', $ssFilter['filter_user']);
                 }
@@ -293,6 +304,9 @@ class ContractDetailTable extends DefaultTable {
                 // 3. COPY NGUYÊN XI CÁC ĐIỀU KIỆN WHERE TỪ 'list-item' XUỐNG
                 if(isset($ssFilter['filter_contact_id']) && $ssFilter['filter_contact_id'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_contact_id']);
+                }
+                if(isset($ssFilter['filter_customer_id']) && $ssFilter['filter_customer_id'] != '') {
+                    $select->where->equalTo(TABLE_CONTRACT.'.contact_id', $ssFilter['filter_customer_id']);
                 }
                 if(isset($ssFilter['filter_user']) && $ssFilter['filter_user'] != '') {
                     $select->where->equalTo(TABLE_CONTRACT.'.user_id', $ssFilter['filter_user']);
