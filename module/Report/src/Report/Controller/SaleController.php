@@ -1959,12 +1959,15 @@ class SaleController extends ActionController {
                         // Phí vận chuyển
                         $data_report[$value['user_id']]['transport'] += $value['fee_shipp'];
                         $data_report['total']['transport'] += $value['fee_shipp'];
-                        // Tổng giá vốn
-                        $data_report[$value['user_id']]['cost'] += $value['cost_price_total'];
-                        $data_report['total']['cost'] += $value['cost_price_total'];
-                        // Tổng giá vốn BH
-                        $data_report[$value['user_id']]['cost_bh'] += $value['cost_bh_total'];
-                        $data_report['total']['cost_bh'] += $value['cost_bh_total'];
+
+                        if ($value['state'] != RETURN_STATUS && $value['return_status'] != 2) {
+                            // Tổng giá vốn
+                            $data_report[$value['user_id']]['cost'] += $value['cost_price_total'];
+                            $data_report['total']['cost'] += $value['cost_price_total'];
+                            // Tổng giá vốn BH
+                            $data_report[$value['user_id']]['cost_bh'] += $value['cost_bh_total'];
+                            $data_report['total']['cost_bh'] += $value['cost_bh_total'];
+                        }
                     }
 
                     // Doanh số Hoàn
@@ -2007,6 +2010,13 @@ class SaleController extends ActionController {
 
                 $data_report[$value['user_id']]['complete_sales'] -= $value['total_return'];
                 $data_report['total']['complete_sales'] -= $value['total_return'];
+
+                // Tổng giá vốn
+                $data_report[$value['contact_id']]['cost'] -= $value['total_cost'];
+                $data_report['total']['cost'] -= $value['total_cost'];
+                // Tổng giá vốn BH
+                $data_report[$value['contact_id']]['cost_bh'] -= $value['total_cost_bh'];
+                $data_report['total']['cost_bh'] -= $value['total_cost_bh'];
             }
 
             // Tham số bảng báo cáo
@@ -2238,12 +2248,15 @@ class SaleController extends ActionController {
                     // Phí vận chuyển
                     $data_report[$value['contact_id']]['transport'] += $value['fee_shipp'];
                     $data_report['total']['transport'] += $value['fee_shipp'];
-                    // Tổng giá vốn
-                    $data_report[$value['contact_id']]['cost'] += $value['cost_price_total'];
-                    $data_report['total']['cost'] += $value['cost_price_total'];
-                    // Tổng giá vốn BH
-                    $data_report[$value['contact_id']]['cost_bh'] += $value['cost_bh_total'];
-                    $data_report['total']['cost_bh'] += $value['cost_bh_total'];
+
+                    if ($value['state'] != RETURN_STATUS && $value['return_status'] != 2) {
+                        // Tổng giá vốn
+                        $data_report[$value['contact_id']]['cost'] += $value['cost_price_total'];
+                        $data_report['total']['cost'] += $value['cost_price_total'];
+                        // Tổng giá vốn BH
+                        $data_report[$value['contact_id']]['cost_bh'] += $value['cost_bh_total'];
+                        $data_report['total']['cost_bh'] += $value['cost_bh_total'];
+                    }
                 }
 
                 // Doanh số Hoàn
@@ -2286,6 +2299,13 @@ class SaleController extends ActionController {
 
                 $data_report[$value['contact_id']]['complete_sales'] -= $value['total_return'];
                 $data_report['total']['complete_sales'] -= $value['total_return'];
+
+                // Tổng giá vốn
+                $data_report[$value['contact_id']]['cost'] -= $value['total_cost'];
+                $data_report['total']['cost'] -= $value['total_cost'];
+                // Tổng giá vốn BH
+                $data_report[$value['contact_id']]['cost_bh'] -= $value['total_cost_bh'];
+                $data_report['total']['cost_bh'] -= $value['total_cost_bh'];
             }
 
             // Tham số bảng báo cáo

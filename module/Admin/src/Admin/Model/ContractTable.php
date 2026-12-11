@@ -4476,6 +4476,7 @@ class ContractTable extends DefaultTable {
                     'user_id',
                     'total_return' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.price)'),
                     'total_cost' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.cost)'),
+                    'total_cost_bh' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.cost_bh)'),
                 ));
 
                 // 2. JOIN BẢNG DETAIL
@@ -4532,6 +4533,7 @@ class ContractTable extends DefaultTable {
                     'contact_id',
                     'total_return' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.price)'),
                     'total_cost' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.cost)'),
+                    'total_cost_bh' => new \Zend\Db\Sql\Expression('SUM(' . TABLE_CONTRACT_DETAIL . '.numbers_return * ' . TABLE_CONTRACT_DETAIL . '.cost_bh)'),
                 ));
 
                 // 2. JOIN BẢNG DETAIL
