@@ -478,7 +478,7 @@ class UserTable extends AbstractTableGateway implements ServiceLocatorAwareInter
                 }
 
                 if(!empty($arrData['sale_id'])){
-                    $select -> where -> equalTo('id', $arrData['sale_id']);
+                    $select -> where -> in('id', $arrData['sale_id']);
                 }
 
                 if($arrData['sale-store-status'] == 'sales-store'){

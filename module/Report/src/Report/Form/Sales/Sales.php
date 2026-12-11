@@ -99,9 +99,11 @@ class Sales extends Form{
             'type'			=> 'Select',
             'attributes'	=> array(
                 'class'		=> 'form-control select2 select2_basic',
+                'multiple'  => 'multiple',
+                'data-placeholder'  => 'Nhân viên Sale',
             ),
             'options'		=> array(
-                'empty_option'	=> '- Nhân viên sales -',
+//                'empty_option'	=> '- Nhân viên sales -',
                 'value_options'	=> \ZendX\Functions\CreateArray::create($sm->get('Admin\Model\UserTable')->listItem(array('company_department_id' => 'sales', 'sale_group_id' => $params['sale_group_id']), array('task' => 'list-user-department')), array('key' => 'id', 'value' => 'name')),
             )
         ));

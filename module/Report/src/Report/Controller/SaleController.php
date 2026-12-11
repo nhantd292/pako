@@ -1880,7 +1880,7 @@ class SaleController extends ActionController {
                     }
                 }
                 else{
-                    $this->_params['data']['sale_id'] = $curent_user['id'];
+                    $this->_params['data']['sale_id'] = [$curent_user['id']];
                 }
             }
             // Gán dữ liệu lọc vào session
@@ -2152,7 +2152,7 @@ class SaleController extends ActionController {
             $ssFilter->report['sale_id']            = $ssFilter->report['sale_id'] ? $ssFilter->report['sale_id'] : '';
             $ssFilter->report['customer_type']      = $ssFilter->report['customer_type'] ? $ssFilter->report['customer_type'] : '';
             $ssFilter->report['product_group_id']   = $ssFilter->report['product_group_id'] ? $ssFilter->report['product_group_id'] : '';
-            $ssFilter->report['customer_id'] = $ssFilter->report['customer_id'] ? $ssFilter->report['customer_id'] : '';
+            $ssFilter->report['customer_id']        = $ssFilter->report['customer_id'] ? $ssFilter->report['customer_id'] : '';
 
             // Set giá trị cho form
             $myForm	= new \Report\Form\Sales\Sales($this->getServiceLocator(), $ssFilter->report);
@@ -2194,7 +2194,7 @@ class SaleController extends ActionController {
                     }
                 }
                 else{
-                    $this->_params['data']['sale_id'] = $curent_user['id'];
+                    $this->_params['data']['sale_id'] = [$curent_user['id']];
                 }
             }
             // Gán dữ liệu lọc vào session
@@ -2206,43 +2206,6 @@ class SaleController extends ActionController {
             $ssFilter->report['product_group_id']   = $this->_params['data']['product_group_id'];
             $ssFilter->report['customer_type']      = $this->_params['data']['customer_type'];
             $ssFilter->report['customer_id']        = $this->_params['data']['customer_id'];
-
-//            $sales = $this->getServiceLocator()->get('Admin\Model\UserTable')->report($this->_params, array('task' => 'list-sale'));
-//
-//            // Tạo mảng lưu báo cáo.
-//            $data_report = [];
-//            foreach ($sales as $key => $value) {
-////                $data_report[$value['id']]['name']                  = $value['name'];
-//                $data_report[$value['id']]['total_sales']           = 0; // Tổng doanh số - Doanh số
-//                $data_report[$value['id']]['total_fee_other']       = 0; // Tổng doanh số - Thu khác + vat
-//                $data_report[$value['id']]['return_sales']          = 0; // Doanh số hoàn - Trạng thái hoàn
-//                $data_report[$value['id']]['return_sales_part']     = 0; // Doanh số hoàn - Hoàn 1 phần
-//                $data_report[$value['id']]['return_fee_other']      = 0; // Doanh số hoàn - Thu khác + vat
-//                $data_report[$value['id']]['return_percent']        = 0; // % hoàn
-//                $data_report[$value['id']]['complete_sales']        = 0; // Doanh số thành công - Doanh số
-//                $data_report[$value['id']]['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
-//                $data_report[$value['id']]['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
-//                $data_report[$value['id']]['transport']             = 0; // % phí vận chuyển
-//                $data_report[$value['id']]['cost_bh']               = 0; // giá vốn
-//                $data_report[$value['id']]['profit_bh']             = 0; // Lợi nhuận
-//                $data_report[$value['id']]['cost']                  = 0; // giá vốn
-//                $data_report[$value['id']]['profit']                = 0; // Lợi nhuận
-//            }
-////            $data_report['total']['name']                  = "Tổng";
-//            $data_report['total']['total_sales']           = 0; // Tổng doanh số - Doanh số
-//            $data_report['total']['total_fee_other']       = 0; // Tổng doanh số - Thu khác + vat
-//            $data_report['total']['return_sales']          = 0; // Doanh số hoàn - trạng thái hoàn
-//            $data_report['total']['return_sales_part']     = 0; // Doanh số hoàn - hoàn 1 phần
-//            $data_report['total']['return_fee_other']      = 0; // Doanh số hoàn - Thu khác + vat
-//            $data_report['total']['return_percent']        = 0; // % hoàn
-//            $data_report['total']['complete_sales']        = 0; // Doanh số thành công - Doanh số
-//            $data_report['total']['complete_fee_other']    = 0; // Doanh số thành công - Thu khác + vat
-//            $data_report['total']['complete_reduce_sale']  = 0; // Doanh số thành công - giảm trừ doanh thu
-//            $data_report['total']['transport']             = 0; // % phí vận chuyển
-//            $data_report['total']['cost_bh']               = 0; // giá vốn
-//            $data_report['total']['profit_bh']             = 0; // Lợi nhuận
-//            $data_report['total']['cost']                  = 0; // giá vốn
-//            $data_report['total']['profit']                = 0; // Lợi nhuận
 
             // Lấy dữ liệu doanh số.
             $where_contract = array(

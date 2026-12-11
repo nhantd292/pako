@@ -4383,7 +4383,7 @@ class ContractTable extends DefaultTable {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.sale_group_id', $ssFilter['sale_group_id']);
                 }
                 if(!empty($ssFilter['sale_id'])) {
-                    $select -> where -> equalTo(TABLE_CONTRACT .'.user_id', $ssFilter['sale_id']);
+                    $select -> where -> in(TABLE_CONTRACT .'.user_id', $ssFilter['sale_id']);
                 }
                 if(!empty($ssFilter['delivery_id'])) {
                     $select -> where -> equalTo(TABLE_CONTRACT .'.delivery_id', $ssFilter['delivery_id']);
@@ -4503,7 +4503,7 @@ class ContractTable extends DefaultTable {
                 }
 
                 if(!empty($ssFilter['filter_sale_id'])) {
-                    $select -> where -> equalTo(TABLE_CONTRACT .'.user_id', $ssFilter['filter_sale_id']);
+                    $select -> where -> in(TABLE_CONTRACT .'.user_id', $ssFilter['filter_sale_id']);
                 }
 
                 if(!empty($ssFilter['filter_customer_id'])) {
@@ -4559,7 +4559,7 @@ class ContractTable extends DefaultTable {
                 }
 
                 if(!empty($ssFilter['filter_sale_id'])) {
-                    $select -> where -> equalTo(TABLE_CONTRACT .'.contact_id', $ssFilter['filter_sale_id']);
+                    $select -> where -> in(TABLE_CONTRACT .'.user_id', $ssFilter['filter_sale_id']);
                 }
 
                 if(!empty($ssFilter['filter_customer_id'])) {
